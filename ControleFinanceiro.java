@@ -76,9 +76,12 @@ public class ControleFinanceiro {
                     double valorMeta = scanner.nextDouble();
                     scanner.nextLine(); // Limpa o ENTER do teclado
 
-                    // Arrume 3: Se 'valorMeta' <= 0, mostre erro.
-                        // Senão, guarde 'valorMeta' na variável 'objetivoMeta' e mostre mensagem de sucesso.
-
+                      if (valorMeta <= 0) {
+                    System.out.println("Erro, O objetivo da meta deve ser maior que zero.");
+                } else {
+                    objetivoMeta = valorMeta;
+                    System.out.println("Meta ajustada com sucesso!");
+                    }
                     break;
 
                 case 4:
