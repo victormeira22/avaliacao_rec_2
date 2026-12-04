@@ -108,7 +108,18 @@ public class ControleFinanceiro {
                     }
                     break;
 
-                case 5: // Arrume 5: Calcule quanto falta para a meta e a porcentagem concluída:
+                case 5: double restante = objetivoMeta - guardadoMeta;
+                    if (restante < 0) {
+                        restante = 0;
+                    }
+
+                    double progresso = 0;
+                    if (objetivoMeta > 0) {
+                        //Arrume: Substitua a linha abaixo pelo cálculo de porcentagem: (guardadoMeta / objetivoMeta) * 100
+                        progresso = 0;
+                    }
+                        progresso = (guardadoMeta / objetivoMeta) * 100;
+                       }
 
                     break;
                 case 6:                    
