@@ -38,9 +38,13 @@ public class ControleFinanceiro {
                     double valorReceita = scanner.nextDouble();
                     scanner.nextLine(); // Limpa o ENTER do teclado
 
-                    // Arrume 1: Verifique se 'valorReceita' é menor ou igual a zero.
-                        // Se for, mostre uma mensagem de erro.
-                        // Senão, some 'valorReceita' nas variáveis 'saldo' e 'totalReceitas' e avise que deu certo.
+                    if (valorReceita <= 0) {
+                    System.out.println("Erro, a receita precisa ser maior que zero.");
+                } else {
+                    saldo += valorReceita;
+                    totalReceitas += valorReceita;
+                    System.out.println("valor adicionad com sucesso!");
+                    } 
 
                     break;
 
