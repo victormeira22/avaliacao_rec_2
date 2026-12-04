@@ -92,11 +92,18 @@ public class ControleFinanceiro {
                         double valorGuardar = scanner.nextDouble();
                         scanner.nextLine(); // Limpa o ENTER do teclado
 
-                        // Arrume 4: Valide se 'valorGuardar' <= 0 (erro) ou se 'valorGuardar' > 'saldo' (saldo insuficiente).
-                            // Senão:
-                            // - Subtraia 'valorGuardar' do 'saldo'
-                            // - Some 'valorGuardar' em 'guardadoMeta'
-                            // - Verifique se 'guardadoMeta' >= 'objetivoMeta' para dar os parabéns ao usuário!
+                        if (valorGuardar <= 0) {
+                    System.out.println("Erro: O valor deve ser maior que zero.");
+                } else if (valorGuardar > saldo) {
+                    System.out.println("Erro: Saldo insuficiente.");
+                } else {
+                    saldo -= valorGuardar;
+                    guardadoMeta += valorGuardar;
+                    System.out.println("Valor guardado na meta!");
+                if (guardadoMeta >= objetivoMeta) {
+                    System.out.println("Parabéns! Meta financeira atingida com sucesso!");
+                     }
+                }
 
                     }
                     break;
