@@ -39,15 +39,14 @@ public class ControleFinanceiro {
                     scanner.nextLine(); // Limpa o ENTER do teclado
 
                     if (valorReceita <= 0) {
-                    System.out.println("Erro o valor da receita nao pode ser zero");
+                    System.out.println("Erro, a receita precisa ser maior que zero.");
                 } else {
                     saldo += valorReceita;
                     totalReceitas += valorReceita;
-                    System.out.println("Receita adicionada ");
-                    }  
-
+                    System.out.println("valor adicionad com sucesso!");
+                    }   
                     break;
-
+                    
                 case 2:
                     System.out.print("Nome da conta");
                     String nomeDespesa = scanner.nextLine();
@@ -56,15 +55,15 @@ public class ControleFinanceiro {
                     double valorDespesa = scanner.nextDouble();
                     scanner.nextLine(); // Limpa o ENTER do teclado
 
-                    if (valorDespesa <= 0) {
-                    System.out.println("Erro o valor da conta é inválido");
+                   if (valorDespesa <= 0) {
+                    System.out.println("Erro, Valor da despesa é inválido.");
                 } else if (valorDespesa > saldo) {
-                    System.out.println("Erro saldo insuficiente para pagar esta conta");
+                    System.out.println("Erro, Saldo insuficiente.");
                 } else {
                     saldo -= valorDespesa;
                     totalDespesas += valorDespesa;
                     historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
-                    System.out.println("Conta paga com sucesso");
+                    System.out.println("Despesa paga com sucesso!");
                     }
                     
                     break;
@@ -78,10 +77,10 @@ public class ControleFinanceiro {
                     scanner.nextLine(); // Limpa o ENTER do teclado
 
                     if (valorMeta <= 0) {
-                    System.out.println("Erro o objetivo da meta nao pode ser zero");
+                    System.out.println("Erro, O objetivo da meta deve ser maior que zero.");
                 } else {
                     objetivoMeta = valorMeta;
-                    System.out.println("Meta concluida com sucesso");
+                    System.out.println("Meta ajustada com sucesso!");
                     }
 
 
@@ -96,15 +95,15 @@ public class ControleFinanceiro {
                         scanner.nextLine(); // Limpa o ENTER do teclado
 
                     if (valorGuardar <= 0) {
-                    System.out.println("Erro o valor deve ser maior que zero");
+                    System.out.println("Erro: O valor deve ser maior que zero.");
                 } else if (valorGuardar > saldo) {
-                    System.out.println("Erro saldo insuficiente.");
+                    System.out.println("Erro: Saldo insuficiente.");
                 } else {
                     saldo -= valorGuardar;
                     guardadoMeta += valorGuardar;
-                    System.out.println("Valor guardado na meta");
-                    if (guardadoMeta >= objetivoMeta) {
-                    System.out.println("Parabéns Você atingiu sua meta financeira");
+                    System.out.println("Valor guardado na meta!");
+                if (guardadoMeta >= objetivoMeta) {
+                    System.out.println("Parabéns! Meta financeira atingida com sucesso!");
                      }
                 }
 
